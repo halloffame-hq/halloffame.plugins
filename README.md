@@ -11,6 +11,8 @@ Installable integrations and agents for Hall Of Fame.
 | `@hallofame/payment-provider-paystack` | `packages/paystack`            |
 | `@hallofame/cloudflare-agent`          | `agents/halloffame-cloudflare` |
 
+`@hallofame/admin-assistant-agent` in `agents/admin-assistant-cloudflare` is a private Worker deployed by the platform. It is never published.
+
 ## Publishing
 
 Packages are published to npm by the [Publish workflow](.github/workflows/publish.yml). Every package in a run passes `pnpm check` and is packed before any of them is published, and npm provenance is attached.
