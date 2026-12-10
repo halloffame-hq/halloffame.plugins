@@ -1,0 +1,22 @@
+{
+  "name": "@hallofame/admin-assistant-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private Cloudflare Worker that answers the Hall Of Fame admin assistant with Workers AI",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "check": "tsc --noEmit && vitest run && pnpm build",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261003.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10",
+    "wrangler": "^4.147.0"
+  }
+}
