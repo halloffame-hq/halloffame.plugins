@@ -2,7 +2,7 @@ import type { CompletionRequest, Env } from './types'
 import { ModelReply } from './ModelReply'
 import { RequestSignature } from './RequestSignature'
 
-const DEFAULT_MODEL = '@cf/zai-org/glm-5.3'
+const DEFAULT_MODEL = '@cf/google/gemma-4-26b-a4b-it'
 
 /** How far a request's `issuedAt` may be from now before it is refused as replayed. */
 const FRESHNESS_MS = 5 * 60 * 1000
