@@ -2,7 +2,7 @@ import type { CompletionRequest, Env } from './types'
 import { ModelReply } from './ModelReply'
 import { RequestSignature } from './RequestSignature'
 
-const DEFAULT_MODEL = '@cf/moonshotai/kimi-k2.6'
+const DEFAULT_MODEL = '@cf/zai-org/glm-5.3'
 
 /** How far a request's `issuedAt` may be from now before it is refused as replayed. */
 const FRESHNESS_MS = 5 * 60 * 1000
@@ -42,9 +42,7 @@ async function complete(request: Request, env: Env): Promise<Response> {
       {
         messages: [{ role: 'system', content: String(input.system ?? '') }, ...input.messages],
         tools: input.tools.map((tool) => ({ type: 'function', function: tool })),
-        max_tokens: Number(env.ASSISTANT_MAX_TOKENS) || 4096,
-        // Reasoning is not carried between turns, so the model answers without it.
-        chat_template_kwargs: { thinking: false },
+        max_tokens: Number(env.ASSISTANT_MAX_TOKENS) || 8192,
       } as never,
     )
 
