@@ -8,7 +8,7 @@
   },
   "keep_vars": true,
   "vars": {
-    "ASSISTANT_MODEL": "@cf/moonshotai/kimi-k2.6",
-    "ASSISTANT_MAX_TOKENS": "4096",
+    "ASSISTANT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "ASSISTANT_MAX_TOKENS": "8192",
   },
 }
