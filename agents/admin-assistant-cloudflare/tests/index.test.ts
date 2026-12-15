@@ -60,7 +60,29 @@ describe('admin assistant worker', () => {
         { role: 'system', content: 'You help administrators.' },
         { role: 'user', content: 'Find Ada' },
       ],
+      tools: [
+        {
+          type: 'function',
+          function: { name: 'call_endpoint', description: 'Call an endpoint.', parameters: {} },
+        },
+      ],
     })
+  })
+
+  it('answers 502 with the reason when the model call fails', async () => {
+    const failing: Env = {
+      ASSISTANT_SECRET: SECRET,
+      AI: {
+        run: async () => {
+          throw new Error('AiError: invalid input')
+        },
+      } as unknown as Ai,
+    }
+
+    const response = await worker.fetch(await signedRequest(payload()), failing)
+
+    expect(response.status).toBe(502)
+    expect(await response.json()).toEqual({ error: 'AiError: invalid input' })
   })
 
   it('refuses a body signed with another secret', async () => {

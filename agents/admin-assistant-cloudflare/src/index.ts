@@ -36,16 +36,26 @@ async function complete(request: Request, env: Env): Promise<Response> {
     return new Response('Invalid request', { status: 422 })
   }
 
-  const result = await env.AI.run(
-    (env.ASSISTANT_MODEL || DEFAULT_MODEL) as keyof AiModels,
-    {
-      messages: [{ role: 'system', content: String(input.system ?? '') }, ...input.messages],
-      tools: input.tools,
-      max_tokens: Number(env.ASSISTANT_MAX_TOKENS || 4096),
-    } as never,
-  )
+  try {
+    const result = await env.AI.run(
+      (env.ASSISTANT_MODEL || DEFAULT_MODEL) as keyof AiModels,
+      {
+        messages: [{ role: 'system', content: String(input.system ?? '') }, ...input.messages],
+        tools: input.tools.map((tool) => ({ type: 'function', function: tool })),
+        max_tokens: Number(env.ASSISTANT_MAX_TOKENS) || 4096,
+        // Reasoning is not carried between turns, so the model answers without it.
+        chat_template_kwargs: { thinking: false },
+      } as never,
+    )
 
-  return Response.json(new ModelReply(result).normalize())
+    return Response.json(new ModelReply(result).normalize())
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'The model call failed.'
+
+    console.error('Workers AI call failed', message)
+
+    return Response.json({ error: message.slice(0, 500) }, { status: 502 })
+  }
 }
 
 export default {
