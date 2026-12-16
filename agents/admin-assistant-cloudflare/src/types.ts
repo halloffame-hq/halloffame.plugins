@@ -4,6 +4,8 @@ export interface Env {
   ASSISTANT_SECRET?: string
   ASSISTANT_MODEL?: string
   ASSISTANT_MAX_TOKENS?: string
+  /** "false" answers every request whole, even one that asks for a stream. */
+  ASSISTANT_STREAM?: string
 }
 
 export interface AssistantTool {
@@ -18,7 +20,14 @@ export interface CompletionRequest {
   system: string
   messages: Array<Record<string, unknown>>
   tools: AssistantTool[]
+  /** Answer as newline-delimited JSON events: text as it is written, then the whole turn. */
+  stream?: boolean
 }
+
+export type StreamEvent =
+  | { type: 'text'; text: string }
+  | { type: 'reply'; reply: CompletionReply }
+  | { type: 'error'; error: string }
 
 export interface CompletionReply {
   text: string
